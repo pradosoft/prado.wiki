@@ -10,21 +10,21 @@ Create a file named `MyPanel.php`
 class MyPanel extends TPanel {
 
     /**
-     * @return string tag name of the button
+     * @return string tag name of the panel
      */
     protected function getTagName() {
         return strtolower($this->getPanelTag());
     }
 
     /**
-     * @return MyTPanelTag the tag name of the button. Defaults to MyPanelTag::Div.
+     * @return MyTPanelTag the tag name of the panel. Defaults to MyPanelTag::Div.
      */
     public function getPanelTag() {
         return $this->getViewState('PanelTag', MyPanelTag::Div);
     }
 
     /**
-     * @param MyPanelTag the tag name of the button.
+     * @param MyPanelTag the tag name of the panel.
      */
     public function setPanelTag($value) {
         $this->setViewState('PanelTag', TPropertyValue::ensureEnum($value, 'MyPanelTag'), MyPanelTag::Div);
